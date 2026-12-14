@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0c10"/>
+      <stop offset="55%" stop-color="#191922"/>
+      <stop offset="100%" stop-color="#0a0a0e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <path d="M0 740 L340 490 L690 650 L1060 410 L1440 620 L1740 500 L1920 600 L1920 1080 L0 1080 Z" fill="#121218"/>
+  <path d="M0 840 L480 680 L960 760 L1480 650 L1920 780 L1920 1080 L0 1080 Z" fill="#0b0b0f"/>
+</svg>

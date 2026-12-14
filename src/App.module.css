@@ -1,0 +1,83 @@
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1440px;
+  min-height: 100vh;
+  margin: 0 auto;
+  --shell-padding: clamp(10px, 1.5vh, 22px);
+  padding-inline: clamp(16px, 3vw, 40px);
+  padding-block: var(--shell-padding) calc(var(--shell-padding) + 32px);
+  display: grid;
+  grid-template-rows: minmax(auto, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  row-gap: clamp(6px, 1vh, 14px);
+}
+
+.editDoneBanner {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  height: 38px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--accent) !important;
+  color: var(--accent-text) !important;
+  border-color: transparent !important;
+}
+
+.dashboardMain {
+  grid-row: 2;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.dashboardMinimal {
+  justify-content: center;
+}
+
+.heroZone {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.35vh, 14px);
+  width: 100%;
+}
+
+.bottomZone {
+  position: relative;
+  z-index: 5;
+  width: var(--center-width);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--widget-gap, 14px);
+  align-items: stretch;
+}
+
+/* Tablet / small screen (<620px) */
+@media (max-width: 619px) {
+  .dashboardMain {
+    gap: 14px;
+  }
+  .bottomZone {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .bottomZone > :last-child {
+    grid-column: 1 / -1;
+  }
+}

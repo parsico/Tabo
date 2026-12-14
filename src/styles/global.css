@@ -1,0 +1,120 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text-1);
+  background-color: #0b0c12;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[dir='rtl'] body {
+  font-family: var(--font-fa);
+}
+
+html[dir='ltr'] body {
+  font-family: var(--font-en);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+select {
+  color-scheme: dark;
+  cursor: pointer;
+}
+
+[data-theme='light'] select {
+  color-scheme: light;
+}
+
+select option {
+  background: Canvas;
+  color: CanvasText;
+}
+
+@supports (appearance: base-select) {
+  select,
+  select::picker(select) {
+    appearance: base-select;
+  }
+
+  select::picker(select) {
+    margin-block: 5px;
+    padding: 4px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--dropdown-bg);
+    color: var(--text-1);
+    backdrop-filter: blur(20px);
+  }
+
+  select option {
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: transparent;
+    color: inherit;
+  }
+
+  select option:checked,
+  select option:hover,
+  select option:focus-visible {
+    background: var(--glass-bg-strong);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

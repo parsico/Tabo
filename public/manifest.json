@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tabo — Liquid Glass New Tab",
+  "short_name": "Tabo",
+  "version": "1.0.0",
+  "description": "Apple-style liquid glass new-tab dashboard with Persian (RTL) & English support.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://apiv2.nobitex.ir/*",
+    "https://sarfe.erfjab.com/*",
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://commons.wikimedia.org/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

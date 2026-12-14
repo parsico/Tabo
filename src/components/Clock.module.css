@@ -1,0 +1,154 @@
+.heroClock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  text-align: center;
+}
+
+.dateLine {
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 2px;
+  letter-spacing: 0.01em;
+}
+
+.clockShadowWrap {
+  filter: drop-shadow(var(--shadow-clock));
+}
+
+.clockRow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  font-family: var(--font-clock);
+  font-size: calc(clamp(84px, min(13.5vw, 17vh), 220px) * var(--clock-scale, 1));
+  font-weight: var(--clock-weight);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.digitSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0.6em;
+  height: 0.98em;
+  overflow: hidden;
+}
+
+.glassDigit {
+  display: inline-block;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.74) 0%,
+    rgba(255, 255, 255, 0.20) 54%,
+    rgba(220, 214, 255, 0.34) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.34);
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] .glassDigit {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 28, 44, 0.86) 0%,
+    rgba(24, 28, 44, 0.52) 60%,
+    rgba(60, 56, 98, 0.68) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
+  text-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 0 rgba(15, 22, 36, 0.14);
+}
+
+.colonWrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  padding-inline: 0.08em;
+}
+
+.colonDot {
+  width: 0.12em;
+  height: 0.12em;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75),
+    rgba(210, 202, 255, 0.32)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] .colonDot {
+  background: rgba(24, 28, 44, 0.72);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.secondsCluster {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 0.34em;
+  margin-inline-start: 0.18em;
+  opacity: 0.85;
+}
+
+.ampmBadge {
+  font-size: 0.14em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+  margin-inline-start: 0.45em;
+  align-self: flex-end;
+  margin-bottom: 0.65em;
+}
+
+@keyframes colon-breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (min-width: 1920px) {
+  .clockRow {
+    font-size: 300px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .clockRow {
+    font-size: calc(clamp(96px, 15vw, 175px) * var(--clock-scale, 1));
+  }
+}
+
+@media (max-width: 767px) {
+  .clockRow {
+    font-size: min(calc(clamp(84px, 24vw, 132px) * var(--clock-scale, 1)), 24vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .colonWrap {
+    animation: none;
+  }
+}

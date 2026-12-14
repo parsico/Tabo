@@ -1,0 +1,11 @@
+.controls, .gallery { display: grid; gap: 10px; }
+.controls label { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.controls select, .gallery > button { padding: 8px 12px; border: 1px solid var(--glass-border); border-radius: var(--radius-btn); background: var(--dropdown-bg); color: var(--text-1); }
+.controls input[type='checkbox'] { accent-color: var(--accent); }
+.controls input[type='range'] { width: 100%; accent-color: var(--accent); }
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: 8px; }
+.photo { display: flex; flex-wrap: wrap; gap: 6px; font-size: .75rem; }
+.photo button { width: 100%; padding: 0; border: 2px solid transparent; border-radius: var(--radius-btn); overflow: hidden; }
+.photo button[aria-pressed='true'] { border-color: var(--accent); }
+.photo img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.photo a { color: var(--text-2); text-decoration: underline; }

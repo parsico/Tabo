@@ -1,0 +1,96 @@
+.rail {
+  position: fixed;
+  inset-inline-start: clamp(14px, 2vw, 24px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  padding: 8px 6px;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 25;
+}
+
+.railItem {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--text-2);
+  transition: background 180ms var(--ease-spring), color 180ms var(--ease-spring), transform 180ms var(--ease-spring);
+}
+
+.railItem:hover {
+  color: var(--text-1);
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.railItemActive {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-specular-top);
+  color: var(--text-1);
+}
+
+.railAiIcon {
+  color: var(--accent);
+}
+
+.tooltip {
+  position: absolute;
+  inset-inline-start: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.95);
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--dropdown-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-1);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms ease;
+  box-shadow: var(--shadow-glass);
+}
+
+.railItem:hover .tooltip,
+.railItem:focus-visible .tooltip {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+/* Tablet (768-1023px): moves to bottom floating dock */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .rail {
+    top: auto;
+    bottom: 18px;
+    left: 50%;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    flex-direction: row;
+    padding: 6px 10px;
+  }
+  .tooltip {
+    inset-inline-start: 50%;
+    top: auto;
+    bottom: calc(100% + 10px);
+    transform: translateX(-50%);
+  }
+  .railItem:hover .tooltip,
+  .railItem:focus-visible .tooltip {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .rail {
+    display: none;
+  }
+}

@@ -1,0 +1,215 @@
+.searchContainer {
+  position: relative;
+  width: var(--center-width);
+  margin-inline: auto;
+  z-index: 30;
+}
+
+.searchBar {
+  height: 56px;
+  padding-inline-start: 18px;
+  padding-inline-end: 8px;
+  border-radius: calc(18px * var(--radius-scale));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition:
+    transform 220ms var(--ease-spring),
+    border-color 220ms var(--ease-spring),
+    background 220ms var(--ease-spring);
+}
+
+.searchBarFocused {
+  transform: scale(1.02);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.searchIcon {
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text-1);
+}
+
+.input::placeholder {
+  color: var(--text-2);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.engineWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.engineLogoBtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 13px;
+  background: linear-gradient(160deg, rgba(28, 29, 36, 0.85), rgba(14, 15, 19, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 3px 8px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease-spring);
+}
+
+[data-theme='light'] .engineLogoBtn {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(235, 239, 248, 0.74));
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.engineLogoBtn:hover {
+  background: linear-gradient(160deg, rgba(40, 42, 52, 0.9), rgba(20, 22, 28, 0.95));
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: scale(1.06);
+}
+
+.engineLogoBtn:active {
+  transform: scale(0.95);
+}
+
+.engineMenu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--dropdown-bg);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 45;
+}
+
+.engineOption {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  transition:
+    background 150ms ease,
+    border-color 150ms ease,
+    transform 150ms var(--ease-spring);
+}
+
+.engineOption:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.08);
+}
+
+.engineOptionActive {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--accent);
+}
+
+.aiBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 10px rgba(0, 0, 0, 0.28);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 160ms var(--ease-spring), opacity 160ms ease;
+}
+
+.aiBtn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.aiBtn:active {
+  transform: scale(0.96);
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline: 0;
+  padding: 8px;
+  border-radius: 22px;
+  background: var(--dropdown-bg);
+  backdrop-filter: blur(28px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 40;
+}
+
+.suggestionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--text-2);
+  text-align: start;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.suggestionItemActive,
+.suggestionItem:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-1);
+}
+
+.suggestionMeta {
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+@media (max-height: 780px) and (min-width: 768px) {
+  .searchBar {
+    height: 54px;
+    border-radius: calc(17px * var(--radius-scale));
+  }
+  .engineLogoBtn {
+    width: 36px;
+    height: 36px;
+  }
+  .aiBtn {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 619px) {
+  .searchContainer {
+    width: 100%;
+  }
+}
